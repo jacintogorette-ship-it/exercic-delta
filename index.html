@@ -1,0 +1,468 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sumário Geral</title><style>
+        :root {
+            --cor-primaria: #1a3a5c;
+            --cor-secundaria: #2c5f8a;
+            --cor-destaque: #c9a227;
+            --cor-fundo: #f5f7fa;
+            --cor-texto: #2c3e50;
+            --cor-suave: #6c7a8a;
+            --cor-correta: #1e7e34;
+            --cor-incorreta: #c0392b;
+            --cor-borda: #dce1e8;
+            --sombra: 0 2px 8px rgba(0, 0, 0, 0.08);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+            background-color: var(--cor-fundo);
+            color: var(--cor-texto);
+            line-height: 1.65;
+            font-size: 16px;
+            padding: 0 0 60px 0;
+        }
+
+        /* ===== CABEÇALHO PRINCIPAL ===== */
+        .cabecalho-principal {
+            background: linear-gradient(135deg, var(--cor-primaria), var(--cor-secundaria));
+            color: #fff;
+            padding: 48px 32px;
+            text-align: center;
+        }
+
+        .cabecalho-principal .marca {
+            font-size: 0.85rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--cor-destaque);
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .cabecalho-principal h1 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+            letter-spacing: 0.5px;
+        }
+
+        .cabecalho-principal .subtitulo {
+            font-size: 1.05rem;
+            opacity: 0.9;
+            font-weight: 400;
+        }
+
+        /* ===== CONTAINER ===== */
+        .container {
+            max-width: 1080px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* ===== SUMÁRIO GERAL ===== */
+        .sumario-geral {
+            background: #fff;
+            border-radius: 10px;
+            box-shadow: var(--sombra);
+            margin: -40px auto 40px;
+            padding: 32px;
+            position: relative;
+            z-index: 2;
+            max-width: 1080px;
+        }
+
+        .sumario-geral h2 {
+            color: var(--cor-primaria);
+            font-size: 1.4rem;
+            border-bottom: 3px solid var(--cor-destaque);
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+
+        .sumario-geral .total {
+            font-size: 0.95rem;
+            color: var(--cor-suave);
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        .grade-materias {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 18px;
+        }
+
+        .card-materia {
+            background: var(--cor-fundo);
+            border-left: 4px solid var(--cor-secundaria);
+            border-radius: 6px;
+            padding: 14px 18px;
+        }
+
+        .card-materia .nome {
+            font-weight: 700;
+            color: var(--cor-primaria);
+            font-size: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 10px;
+        }
+
+        .card-materia .nome .qtd {
+            font-size: 0.8rem;
+            color: var(--cor-suave);
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .card-materia ul {
+            list-style: none;
+            margin-top: 8px;
+        }
+
+        .card-materia li {
+            font-size: 0.82rem;
+            color: var(--cor-suave);
+            padding: 2px 0 2px 14px;
+            position: relative;
+        }
+
+        .card-materia li::before {
+            content: "›";
+            position: absolute;
+            left: 0;
+            color: var(--cor-destaque);
+            font-weight: 700;
+        }
+
+        /* ===== SEÇÃO DE MATÉRIA ===== */
+        .materia {
+            background: #fff;
+            border-radius: 10px;
+            box-shadow: var(--sombra);
+            margin-bottom: 48px;
+            overflow: hidden;
+        }
+
+        .materia > header {
+            background: linear-gradient(135deg, var(--cor-primaria), var(--cor-secundaria));
+            color: #fff;
+            padding: 28px 32px;
+        }
+
+        .materia > header h2 {
+            font-size: 1.6rem;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .materia > header .meta {
+            font-size: 0.9rem;
+            opacity: 0.85;
+        }
+
+        .materia > .conteudo {
+            padding: 32px;
+        }
+
+        /* ===== SUMÁRIO DA MATÉRIA ===== */
+        .sumario-materia {
+            background: var(--cor-fundo);
+            border-radius: 8px;
+            padding: 20px 24px;
+            margin-bottom: 32px;
+        }
+
+        .sumario-materia h3 {
+            color: var(--cor-primaria);
+            font-size: 1.05rem;
+            margin-bottom: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 700;
+        }
+
+        .sumario-materia ul {
+            list-style: none;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 6px 24px;
+        }
+
+        .sumario-materia li {
+            font-size: 0.9rem;
+            color: var(--cor-texto);
+            padding: 5px 0 5px 22px;
+            position: relative;
+            border-bottom: 1px dashed var(--cor-borda);
+        }
+
+        .sumario-materia li::before {
+            content: "■";
+            position: absolute;
+            left: 0;
+            color: var(--cor-destaque);
+            font-size: 0.7rem;
+            top: 9px;
+        }
+
+        .sumario-materia li .num {
+            color: var(--cor-suave);
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        /* ===== ASSUNTO ===== */
+        .assunto {
+            margin-bottom: 40px;
+        }
+
+        .assunto > h3 {
+            color: var(--cor-primaria);
+            font-size: 1.25rem;
+            font-weight: 700;
+            padding: 12px 0 12px 18px;
+            border-left: 5px solid var(--cor-destaque);
+            margin-bottom: 20px;
+            background: var(--cor-fundo);
+            border-radius: 0 6px 6px 0;
+        }
+
+        /* ===== QUESTÃO ===== */
+        .questao {
+            border: 1px solid var(--cor-borda);
+            border-radius: 8px;
+            margin-bottom: 28px;
+            overflow: hidden;
+            background: #fff;
+        }
+
+        .questao-header {
+            background: #eef2f7;
+            padding: 14px 22px;
+            border-bottom: 1px solid var(--cor-borda);
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .questao-header .num-questao {
+            font-weight: 700;
+            color: var(--cor-primaria);
+            font-size: 1.05rem;
+        }
+
+        .questao-header .meta-questao {
+            font-size: 0.8rem;
+            color: var(--cor-suave);
+        }
+
+        .questao-header .meta-questao span {
+            margin-left: 12px;
+        }
+
+        .questao-header .meta-questao span:first-child {
+            margin-left: 0;
+        }
+
+        .questao-corpo {
+            padding: 22px;
+        }
+
+        .enunciado {
+            font-size: 0.97rem;
+            margin-bottom: 18px;
+            text-align: justify;
+        }
+
+        .enunciado .texto {
+            color: var(--cor-texto);
+        }
+
+        /* Alternativas */
+        .alternativas {
+            list-style: none;
+            counter-reset: alternativa;
+            margin: 16px 0;
+        }
+
+        .alternativas li {
+            counter-increment: alternativa;
+            padding: 10px 14px 10px 46px;
+            position: relative;
+            border-radius: 6px;
+            margin-bottom: 8px;
+            background: var(--cor-fundo);
+            font-size: 0.92rem;
+            border-left: 3px solid transparent;
+            transition: background 0.15s;
+        }
+
+        .alternativas li::before {
+            content: counter(alternativa, upper-alpha);
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 24px;
+            height: 24px;
+            background: var(--cor-secundaria);
+            color: #fff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.78rem;
+        }
+
+        .alternativas li.correta {
+            background: #e8f5e9;
+            border-left-color: var(--cor-correta);
+        }
+
+        .alternativas li.correta::before {
+            background: var(--cor-correta);
+        }
+
+        .alternativas li.incorreta {
+            background: #fdecea;
+            border-left-color: var(--cor-incorreta);
+        }
+
+        .alternativas li.incorreta::before {
+            background: var(--cor-incorreta);
+        }
+
+        /* Comentários */
+        .comentarios {
+            background: #f8f9fb;
+            border-left: 4px solid var(--cor-secundaria);
+            border-radius: 0 6px 6px 0;
+            padding: 18px 20px;
+            margin-top: 18px;
+        }
+
+        .comentarios h4 {
+            color: var(--cor-secundaria);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 12px;
+            font-weight: 700;
+        }
+
+        .comentarios p {
+            font-size: 0.88rem;
+            margin-bottom: 8px;
+            text-align: justify;
+        }
+
+        .comentarios p:last-child {
+            margin-bottom: 0;
+        }
+
+        .comentarios .rotulo {
+            font-weight: 700;
+        }
+
+        .comentarios .rotulo.inc {
+            color: var(--cor-incorreta);
+        }
+
+        .comentarios .rotulo.cor {
+            color: var(--cor-correta);
+        }
+
+        .comentarios .fundamento {
+            font-size: 0.85rem;
+            color: var(--cor-suave);
+            font-style: italic;
+            margin-top: 10px;
+            padding-top: 10px;
+            border-top: 1px dashed var(--cor-borda);
+        }
+
+        /* Gabarito */
+        .gabarito {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            gap: 12px;
+            margin-top: 18px;
+            padding-top: 16px;
+            border-top: 2px solid var(--cor-borda);
+        }
+
+        .gabarito .item {
+            background: var(--cor-fundo);
+            border-radius: 6px;
+            padding: 10px 14px;
+            font-size: 0.88rem;
+        }
+
+        .gabarito .item .rotulo {
+            display: block;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--cor-suave);
+            font-weight: 700;
+            margin-bottom: 3px;
+        }
+
+        .gabarito .item .valor {
+            font-weight: 700;
+            color: var(--cor-primaria);
+            font-size: 1rem;
+        }
+
+        .gabarito .item .valor.correta {
+            color: var(--cor-correta);
+        }
+
+        .gabarito .item .valor.sem-alternativa {
+            color: var(--cor-incorreta);
+            font-size: 0.9rem;
+        }
+
+        .gabarito .item.divergencia {
+            grid-column: 1 / -1;
+            background: #fff8e1;
+            border-left: 4px solid var(--cor-destaque);
+        }
+
+        .gabarito .item.divergencia .valor {
+            color: #856404;
+            font-weight: 600;
+            font-size: 0.88rem;
+        }
+
+        /* Responsivo */
+        @media (max-width: 720px) {
+            .cabecalho-principal { padding: 32px 20px; }
+            .cabecalho-principal h1 { font-size: 1.5rem; }
+            .sumario-geral, .materia > .conteudo { padding: 20px; }
+            .questao-corpo { padding: 16px; }
+            .grade-materias { grid-template-columns: 1fr; }
+            .sumario-materia ul { grid-template-columns: 1fr; }
+        }
+
+        @media print {
+            body { background: #fff; }
+            .questao { break-inside: avoid; page-break-inside: avoid; }
+        }
+    
+[hidden]{display:none!important}.alternativas li{cursor:pointer; padding:0 0 0 3px}.alternativas li::before{pointer-events:none}.alternativas button{display:block;width:100%;text-align:left;font:inherit;color:inherit;background:transparent;border:0;padding:10px 14px 10px 43px;cursor:pointer;border-radius:6px}.alternativas button:focus-visible{outline:2px solid var(--cor-secundaria);outline-offset:2px}.alternativas li:hover:not(.correta):not(.incorreta){background:#e6edf5}.alternativas button:disabled{cursor:default;opacity:1}.alternativas li.escolhida{outline:2px solid var(--cor-secundaria)}.instrucao,.resultado{font-size:.88rem;color:var(--cor-suave);margin:12px 0}.resultado{font-weight:700}.resultado.acerto{color:var(--cor-correta)}.resultado.erro{color:var(--cor-incorreta)}.reiniciar{font:inherit;font-size:.85rem;color:var(--cor-secundaria);border:1px solid var(--cor-borda);border-radius:6px;padding:7px 12px;background:white;cursor:pointer;margin-top:12px}a{color:inherit;text-decoration:none}a:hover{text-decoration:underline}.enunciado{white-space:pre-line}.comentarios p{white-space:pre-line}.cabecalho-principal{padding-bottom:76px}.gabarito{grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr))}
+
+.faixa{display:block;font-size:.78rem;color:var(--cor-suave);font-weight:600}.nav-paginas{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:18px auto 24px;padding:12px 16px;background:white;border-radius:8px;box-shadow:var(--sombra)}.nav-paginas a,.iniciar{display:inline-block;background:var(--cor-primaria);color:white;padding:9px 16px;border-radius:6px;font-weight:600}.sumario-geral{margin:0 auto 40px}.cabecalho-principal{padding-bottom:36px}.materia,.assunto,.questao{scroll-margin-top:88px}.nav-paginas.fixa{position:sticky;top:0;z-index:10}.card-materia li a{display:block;padding:4px 0}.card-materia a:hover{color:var(--cor-secundaria)}.acoes-inicio{margin-top:24px}.grade-materias{grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr))}@media print{.nav-paginas,.acoes-inicio{display:none}}
+
+.alternativas li::before{content:attr(data-label)}.aviso{color:#856404;background:#fff8e1;padding:9px;border-radius:6px;margin:8px 0}.meta-questao{white-space:pre-line}.enunciado{overflow-wrap:anywhere}
+.alternativas li[data-label="Certo"]::before,.alternativas li[data-label="Errado"]::before{width:44px;border-radius:5px;font-size:.65rem}.alternativas li[data-label="Certo"] button,.alternativas li[data-label="Errado"] button{padding-left:65px}</style></head><body><header class="cabecalho-principal"><div class="marca">Delta-Comentado</div><h1>Caderno de Questões Comentadas</h1><p class="subtitulo">Delegado de Polícia — 1.300 questões</p></header><main class="container"><section class="sumario-geral"><h2>Sumário Geral de Matérias</h2><p class="total">10 matérias · 1.300 questões · Selecione uma matéria ou assunto para iniciar.</p><div class="grade-materias"><article class="card-materia" id="direito-administrativo"><div class="nome"><a href="direito-administrativo.html">Direito Administrativo</a><span class="qtd">80 quest.</span></div><span class="faixa">Questões 01–80</span><ul><li><a href="direito-administrativo.html#assunto-01">Princípios e regime jurídico-administrativo<span class="faixa">Questões 01–08 · 8 quest.</span></a></li><li><a href="direito-administrativo.html#assunto-02">Atos administrativos<span class="faixa">Questões 09–20 · 12 quest.</span></a></li><li><a href="direito-administrativo.html#assunto-03">Poderes administrativos e poder de polícia<span class="faixa">Questões 21–28 · 8 quest.</span></a></li><li><a href="direito-administrativo.html#assunto-04">Agentes públicos e regime funcional<span class="faixa">Questões 29–34 · 6 quest.</span></a></li><li><a href="direito-administrativo.html#assunto-05">Processo administrativo, PAD e poder disciplinar<span class="faixa">Questões 35–40 · 6 quest.</span></a></li><li><a href="direito-administrativo.html#assunto-06">Responsabilidade civil do Estado<span class="faixa">Questões 41–50 · 10 quest.</span></a></li><li><a href="direito-administrativo.html#assunto-07">Licitações e contratação direta<span class="faixa">Questões 51–61 · 11 quest.</span></a></li><li><a href="direito-administrativo.html#assunto-08">Contratos administrativos<span class="faixa">Questões 62–66 · 5 quest.</span></a></li><li><a href="direito-administrativo.html#assunto-09">Improbidade administrativa e Lei Anticorrupção<span class="faixa">Questões 67–75 · 9 quest.</span></a></li><li><a href="direito-administrativo.html#assunto-10">Serviços públicos<span class="faixa">Questões 76 · 1 quest.</span></a></li><li><a href="direito-administrativo.html#assunto-11">Organização administrativa e intervenção na propriedade<span class="faixa">Questões 77–78 · 2 quest.</span></a></li><li><a href="direito-administrativo.html#assunto-12">Controle da Administração Pública<span class="faixa">Questões 79–80 · 2 quest.</span></a></li></ul></article><article class="card-materia" id="direito-constitucional"><div class="nome"><a href="direito-constitucional.html">Direito Constitucional</a><span class="qtd">99 quest.</span></div><span class="faixa">Questões 81–179</span><ul><li><a href="direito-constitucional.html#assunto-01">Controle de constitucionalidade<span class="faixa">Questões 81–88 · 8 quest.</span></a></li><li><a href="direito-constitucional.html#assunto-02">Direitos e garantias fundamentais<span class="faixa">Questões 89–128 · 40 quest.</span></a></li><li><a href="direito-constitucional.html#assunto-03">Poder Legislativo e processo legislativo<span class="faixa">Questões 129–146 · 18 quest.</span></a></li><li><a href="direito-constitucional.html#assunto-04">Defesa do Estado e segurança pública<span class="faixa">Questões 147–156 · 10 quest.</span></a></li><li><a href="direito-constitucional.html#assunto-05">Organização do Estado, competências e intervenção<span class="faixa">Questões 157–178 · 22 quest.</span></a></li><li><a href="direito-constitucional.html#assunto-06">Ordem econômica e sistema tributário<span class="faixa">Questões 179 · 1 quest.</span></a></li></ul></article><article class="card-materia" id="criminologia"><div class="nome"><a href="criminologia.html">Criminologia</a><span class="qtd">111 quest.</span></div><span class="faixa">Questões 180–290</span><ul><li><a href="criminologia.html#assunto-01">Conceito, autonomia, método e funções da Criminologia<span class="faixa">Questões 180–187 · 8 quest.</span></a></li><li><a href="criminologia.html#assunto-02">Objetos da Criminologia e controle social<span class="faixa">Questões 188–200 · 13 quest.</span></a></li><li><a href="criminologia.html#assunto-03">Criminologia, Direito Penal e Política Criminal<span class="faixa">Questões 201–203 · 3 quest.</span></a></li><li><a href="criminologia.html#assunto-04">Métodos, técnicas de investigação e pesquisa criminológica<span class="faixa">Questões 204–206 · 3 quest.</span></a></li><li><a href="criminologia.html#assunto-05">Escolas criminológicas e evolução do pensamento criminológico<span class="faixa">Questões 207–224 · 18 quest.</span></a></li><li><a href="criminologia.html#assunto-06">Teorias criminológicas, etiologia e sociologia criminal<span class="faixa">Questões 225–268 · 44 quest.</span></a></li><li><a href="criminologia.html#assunto-07">Vitimologia e processos de vitimização<span class="faixa">Questões 269–277 · 9 quest.</span></a></li><li><a href="criminologia.html#assunto-08">Prevenção criminal, política criminal, estatísticas e cifras<span class="faixa">Questões 278–290 · 13 quest.</span></a></li></ul></article><article class="card-materia" id="direito-civil"><div class="nome"><a href="direito-civil.html">Direito Civil</a><span class="qtd">63 quest.</span></div><span class="faixa">Questões 291–353</span><ul><li><a href="direito-civil.html#assunto-01">Ato Jurídico<span class="faixa">Questões 291–296 · 6 quest.</span></a></li><li><a href="direito-civil.html#assunto-02">Defeitos do Negócio Jurídico<span class="faixa">Questões 297–303 · 7 quest.</span></a></li><li><a href="direito-civil.html#assunto-03">Direito das Coisas / Direitos Reais<span class="faixa">Questões 304–322 · 19 quest.</span></a></li><li><a href="direito-civil.html#assunto-04">Direito das Obrigações<span class="faixa">Questões 323 · 1 quest.</span></a></li><li><a href="direito-civil.html#assunto-05">Efeitos<span class="faixa">Questões 324 · 1 quest.</span></a></li><li><a href="direito-civil.html#assunto-06">Indenização - Liquidação do Dano<span class="faixa">Questões 325 · 1 quest.</span></a></li><li><a href="direito-civil.html#assunto-07">Lei de Introdução às Normas do Direito Brasileiro (LINDB)<span class="faixa">Questões 326–332 · 7 quest.</span></a></li><li><a href="direito-civil.html#assunto-08">Parte Geral<span class="faixa">Questões 333–337 · 5 quest.</span></a></li><li><a href="direito-civil.html#assunto-09">Prescrição e Decadência<span class="faixa">Questões 338–340 · 3 quest.</span></a></li><li><a href="direito-civil.html#assunto-10">Princípios Gerais de Direito Civil<span class="faixa">Questões 341–342 · 2 quest.</span></a></li><li><a href="direito-civil.html#assunto-11">Responsabilidade civil<span class="faixa">Questões 343–353 · 11 quest.</span></a></li></ul></article><article class="card-materia" id="direito-empresarial"><div class="nome"><a href="direito-empresarial.html">Direito Empresarial</a><span class="qtd">49 quest.</span></div><span class="faixa">Questões 354–402</span><ul><li><a href="direito-empresarial.html#assunto-01">Teoria geral, empresário, registro e nome empresarial<span class="faixa">Questões 354–362 · 9 quest.</span></a></li><li><a href="direito-empresarial.html#assunto-02">Estabelecimento empresarial, aviamento e trespasse<span class="faixa">Questões 363–366 · 4 quest.</span></a></li><li><a href="direito-empresarial.html#assunto-03">Sociedades não personificadas e sociedade em comum<span class="faixa">Questões 367–371 · 5 quest.</span></a></li><li><a href="direito-empresarial.html#assunto-04">Sociedade limitada e responsabilidade dos sócios<span class="faixa">Questões 372–379 · 8 quest.</span></a></li><li><a href="direito-empresarial.html#assunto-05">Tipos societários, S.A. e operações societárias<span class="faixa">Questões 380–388 · 9 quest.</span></a></li><li><a href="direito-empresarial.html#assunto-06">Desconsideração da personalidade jurídica<span class="faixa">Questões 389 · 1 quest.</span></a></li><li><a href="direito-empresarial.html#assunto-07">Falência e recuperação judicial<span class="faixa">Questões 390–393 · 4 quest.</span></a></li><li><a href="direito-empresarial.html#assunto-08">Títulos de crédito, cheque, endosso e aval<span class="faixa">Questões 394–400 · 7 quest.</span></a></li><li><a href="direito-empresarial.html#assunto-09">Propriedade industrial e marcas<span class="faixa">Questões 401–402 · 2 quest.</span></a></li></ul></article><article class="card-materia" id="direito-penal"><div class="nome"><a href="direito-penal.html">Direito Penal</a><span class="qtd">246 quest.</span></div><span class="faixa">Questões 403–648</span><ul><li><a href="direito-penal.html#assunto-01">Direito Penal — tema geral<span class="faixa">Questões 403–442 · 40 quest.</span></a></li><li><a href="direito-penal.html#assunto-02">Noções Fundamentais<span class="faixa">Questões 443–477 · 35 quest.</span></a></li><li><a href="direito-penal.html#assunto-03">Tipicidade<span class="faixa">Questões 478–509 · 32 quest.</span></a></li><li><a href="direito-penal.html#assunto-04">Crimes contra a administração pública<span class="faixa">Questões 510–530 · 21 quest.</span></a></li><li><a href="direito-penal.html#assunto-05">Crimes contra o patrimônio<span class="faixa">Questões 531–551 · 21 quest.</span></a></li><li><a href="direito-penal.html#assunto-06">Concurso de Pessoas<span class="faixa">Questões 552–562 · 11 quest.</span></a></li><li><a href="direito-penal.html#assunto-07">Crimes contra a vida<span class="faixa">Questões 563–573 · 11 quest.</span></a></li><li><a href="direito-penal.html#assunto-08">Culpabilidade<span class="faixa">Questões 574–584 · 11 quest.</span></a></li><li><a href="direito-penal.html#assunto-09">Causas de extinção da punibilidade<span class="faixa">Questões 585–594 · 10 quest.</span></a></li><li><a href="direito-penal.html#assunto-10">Crimes contra a fé pública<span class="faixa">Questões 595–602 · 8 quest.</span></a></li><li><a href="direito-penal.html#assunto-11">Crimes contra a honra<span class="faixa">Questões 603–610 · 8 quest.</span></a></li><li><a href="direito-penal.html#assunto-12">Concurso de crimes<span class="faixa">Questões 611–617 · 7 quest.</span></a></li><li><a href="direito-penal.html#assunto-13">Crimes contra a dignidade sexual<span class="faixa">Questões 618–624 · 7 quest.</span></a></li><li><a href="direito-penal.html#assunto-14">Crimes contra a liberdade pessoal<span class="faixa">Questões 625–631 · 7 quest.</span></a></li><li><a href="direito-penal.html#assunto-15">Antijuridicidade<span class="faixa">Questões 632–637 · 6 quest.</span></a></li><li><a href="direito-penal.html#assunto-16">Lesões corporais<span class="faixa">Questões 638–640 · 3 quest.</span></a></li><li><a href="direito-penal.html#assunto-17">Sanções penais<span class="faixa">Questões 641–642 · 2 quest.</span></a></li><li><a href="direito-penal.html#assunto-18">Ação penal<span class="faixa">Questões 643 · 1 quest.</span></a></li><li><a href="direito-penal.html#assunto-19">Crimes contra a inviolabilidade de segredos<span class="faixa">Questões 644 · 1 quest.</span></a></li><li><a href="direito-penal.html#assunto-20">Crimes contra a inviolabilidade do domicílio<span class="faixa">Questões 645 · 1 quest.</span></a></li><li><a href="direito-penal.html#assunto-21">Crimes contra a paz pública<span class="faixa">Questões 646 · 1 quest.</span></a></li><li><a href="direito-penal.html#assunto-22">Livramento condicional<span class="faixa">Questões 647 · 1 quest.</span></a></li><li><a href="direito-penal.html#assunto-23">Teoria Geral do Delito<span class="faixa">Questões 648 · 1 quest.</span></a></li></ul></article><article class="card-materia" id="direitos-humanos"><div class="nome"><a href="direitos-humanos.html">Direitos Humanos</a><span class="qtd">75 quest.</span></div><span class="faixa">Questões 649–723</span><ul><li><a href="direitos-humanos.html#assunto-01">TEORIA GERAL, EVOLUÇÃO E INTERPRETAÇÃO DOS DIREITOS HUMANOS<span class="faixa">Questões 649–661 · 13 quest.</span></a></li><li><a href="direitos-humanos.html#assunto-02">DECLARAÇÃO UNIVERSAL E DECLARAÇÃO AMERICANA<span class="faixa">Questões 662–668 · 7 quest.</span></a></li><li><a href="direitos-humanos.html#assunto-03">TRATADOS DE DIREITOS HUMANOS NO BRASIL E CONTROLE DE CONVENCIONALIDADE<span class="faixa">Questões 669–676 · 8 quest.</span></a></li><li><a href="direitos-humanos.html#assunto-04">SISTEMA INTERAMERICANO: COMISSÃO, CORTE, CADH E CASOS BRASILEIROS<span class="faixa">Questões 677–689 · 13 quest.</span></a></li><li><a href="direitos-humanos.html#assunto-05">TORTURA, USO DA FORÇA E ATUAÇÃO POLICIAL<span class="faixa">Questões 690–701 · 12 quest.</span></a></li><li><a href="direitos-humanos.html#assunto-06">PESSOAS PRIVADAS DE LIBERDADE, MULHERES PRESAS E VÍTIMAS<span class="faixa">Questões 702–706 · 5 quest.</span></a></li><li><a href="direitos-humanos.html#assunto-07">IGUALDADE, NÃO DISCRIMINAÇÃO E PROTEÇÃO DE GRUPOS VULNERÁVEIS<span class="faixa">Questões 707–716 · 10 quest.</span></a></li><li><a href="direitos-humanos.html#assunto-08">TRÁFICO DE PESSOAS, REFÚGIO E PROTEÇÃO INTERNACIONAL<span class="faixa">Questões 717–719 · 3 quest.</span></a></li><li><a href="direitos-humanos.html#assunto-09">DIREITOS ECONÔMICOS, SOCIAIS E CULTURAIS E AGENDA 2030<span class="faixa">Questões 720–721 · 2 quest.</span></a></li><li><a href="direitos-humanos.html#assunto-10">JUSTIÇA PENAL INTERNACIONAL E DEFENSORES DE DIREITOS HUMANOS<span class="faixa">Questões 722–723 · 2 quest.</span></a></li></ul></article><article class="card-materia" id="legislacao-penal-especial"><div class="nome"><a href="legislacao-penal-especial.html">Legislação Penal Especial</a><span class="qtd">224 quest.</span></div><span class="faixa">Questões 724–947</span><ul><li><a href="legislacao-penal-especial.html#assunto-01">Lei de Drogas (Lei nº 11.343/2006)<span class="faixa">Questões 724–759 · 36 quest.</span></a></li><li><a href="legislacao-penal-especial.html#assunto-02">Organizações Criminosas (Lei nº 12.850/2013)<span class="faixa">Questões 760–777 · 18 quest.</span></a></li><li><a href="legislacao-penal-especial.html#assunto-03">Legislação Penal Especial<span class="faixa">Questões 778–786 · 9 quest.</span></a></li><li><a href="legislacao-penal-especial.html#assunto-04">Prisão Temporária (Lei nº 7.960/1989)<span class="faixa">Questões 787–792 · 6 quest.</span></a></li><li><a href="legislacao-penal-especial.html#assunto-05">Crimes Ambientais (Lei nº 9.605/1998)<span class="faixa">Questões 793–812 · 20 quest.</span></a></li><li><a href="legislacao-penal-especial.html#assunto-06">Crimes contra a Ordem Tributária e Econômica<span class="faixa">Questões 813–829 · 17 quest.</span></a></li><li><a href="legislacao-penal-especial.html#assunto-07">Legislação Estadual &gt; Legislação do Estado de Pernambuco<span class="faixa">Questões 830 · 1 quest.</span></a></li><li><a href="legislacao-penal-especial.html#assunto-08">Violência doméstica e Lei Henry Borel<span class="faixa">Questões 831–865 · 35 quest.</span></a></li><li><a href="legislacao-penal-especial.html#assunto-09">Crimes de Tortura (Lei nº 9.455/1997)<span class="faixa">Questões 866–870 · 5 quest.</span></a></li><li><a href="legislacao-penal-especial.html#assunto-10">Interceptação Telefônica (Lei nº 9.296/1996)<span class="faixa">Questões 871–873 · 3 quest.</span></a></li><li><a href="legislacao-penal-especial.html#assunto-11">Crimes Hediondos (Lei nº 8.072/1990)<span class="faixa">Questões 874–877 · 4 quest.</span></a></li><li><a href="legislacao-penal-especial.html#assunto-12">Juizados Especiais Criminais (Lei nº 9.099/1995)<span class="faixa">Questões 878–903 · 26 quest.</span></a></li><li><a href="legislacao-penal-especial.html#assunto-13">Investigação conduzida pelo Delegado (Lei nº 12.830/2013)<span class="faixa">Questões 904–917 · 14 quest.</span></a></li><li><a href="legislacao-penal-especial.html#assunto-14">Direito Penal &gt; Legislação Penal Especial , Crimes Resultantes de Preconceito de Raça ou Cor – Lei nº 7.716 de 1989<span class="faixa">Questões 918–924 · 7 quest.</span></a></li><li><a href="legislacao-penal-especial.html#assunto-15">Direito Penal &gt; Legislação Penal Especial<span class="faixa">Questões 925 · 1 quest.</span></a></li><li><a href="legislacao-penal-especial.html#assunto-16">Direito Penal &gt; Crimes contra a honra , Injúria<span class="faixa">Questões 926 · 1 quest.</span></a></li><li><a href="legislacao-penal-especial.html#assunto-17">Estatuto do Desarmamento (Lei nº 10.826/2003)<span class="faixa">Questões 927–931 · 5 quest.</span></a></li><li><a href="legislacao-penal-especial.html#assunto-18">Lavagem de Dinheiro (Lei nº 9.613/1998)<span class="faixa">Questões 932–947 · 16 quest.</span></a></li></ul></article><article class="card-materia" id="medicina-legal"><div class="nome"><a href="medicina-legal.html">Medicina Legal</a><span class="qtd">130 quest.</span></div><span class="faixa">Questões 948–1077</span><ul><li><a href="medicina-legal.html#assunto-01">Perícia e documentos médico-legais<span class="faixa">Questões 948–960 · 13 quest.</span></a></li><li><a href="medicina-legal.html#assunto-02">Sexologia Forense<span class="faixa">Questões 961–963 · 3 quest.</span></a></li><li><a href="medicina-legal.html#assunto-03">Temas gerais de Medicina Legal<span class="faixa">Questões 964–968 · 5 quest.</span></a></li><li><a href="medicina-legal.html#assunto-04">Tanatologia Forense<span class="faixa">Questões 969–1005 · 37 quest.</span></a></li><li><a href="medicina-legal.html#assunto-05">Traumatologia Forense<span class="faixa">Questões 1006–1034 · 29 quest.</span></a></li><li><a href="medicina-legal.html#assunto-06">Identificação e Antropologia Forense<span class="faixa">Questões 1035–1054 · 20 quest.</span></a></li><li><a href="medicina-legal.html#assunto-07">Asfixiologia Forense<span class="faixa">Questões 1055–1069 · 15 quest.</span></a></li><li><a href="medicina-legal.html#assunto-08">Balística Forense<span class="faixa">Questões 1070–1077 · 8 quest.</span></a></li></ul></article><article class="card-materia" id="processo-penal"><div class="nome"><a href="processo-penal.html">Processo Penal</a><span class="qtd">223 quest.</span></div><span class="faixa">Questões 1078–1300</span><ul><li><a href="processo-penal.html#assunto-01">Princípios, sistemas e aplicação da lei processual penal<span class="faixa">Questões 1078–1087 · 10 quest.</span></a></li><li><a href="processo-penal.html#assunto-02">Inquérito policial, investigação e arquivamento<span class="faixa">Questões 1088–1165 · 78 quest.</span></a></li><li><a href="processo-penal.html#assunto-03">Competência, jurisdição e sujeitos processuais<span class="faixa">Questões 1166–1185 · 20 quest.</span></a></li><li><a href="processo-penal.html#assunto-04">Prisão, liberdade provisória e medidas cautelares<span class="faixa">Questões 1186–1207 · 22 quest.</span></a></li><li><a href="processo-penal.html#assunto-05">Provas, cadeia de custódia e meios de obtenção<span class="faixa">Questões 1208–1276 · 69 quest.</span></a></li><li><a href="processo-penal.html#assunto-06">Violência doméstica e medidas protetivas<span class="faixa">Questões 1277–1282 · 6 quest.</span></a></li><li><a href="processo-penal.html#assunto-07">Ação penal, questões prejudiciais e incidentes<span class="faixa">Questões 1283–1288 · 6 quest.</span></a></li><li><a href="processo-penal.html#assunto-08">Procedimentos, citações e atos processuais<span class="faixa">Questões 1289–1297 · 9 quest.</span></a></li><li><a href="processo-penal.html#assunto-09">Recursos, nulidades e coisa julgada<span class="faixa">Questões 1298–1300 · 3 quest.</span></a></li></ul></article></div></section></main></body></html>
